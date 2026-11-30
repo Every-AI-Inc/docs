@@ -41,7 +41,7 @@ Permissions are ticked individually at creation. There are ten areas, each with 
 Internally each one is a scope named `<area>:<action>` — `people:read`, `deals:write`, `invoices:read`, and so on. You'll see those names in error messages. A key can only do what was ticked: an unticked area is simply absent from the key's tool list.
 
 <Tip>
-  Tick the narrowest set that does the job. A CI job that files new leads usually needs `people:write` and `deals:write` and nothing else.
+  Tick the narrowest set that does the job. A CI job that files new leads usually needs `people:write` and `deals:write` and nothing else. A job that pushes your own messages or meeting notes with `log_interaction` needs `people:write`, plus `people:read` to find each Person first.
 </Tip>
 
 #### What the Deals permissions cover

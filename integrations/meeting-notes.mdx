@@ -80,17 +80,19 @@ every tool call log_interaction --args - --yes --json <<'JSON'
   "external_id": "mynotesapp:meeting-9472",
   "summary": "Pilot scope agreed; proposal due Friday",
   "content": "Decisions: start a 6-week pilot in January. Sam needs the revised proposal by Friday.",
-  "participants": ["sam@acme.com", "lisa@acme.com"]
+  "participants": ["Sam Lee", "Lisa Park"],
+  "source_url": "https://mynotesapp.example/meetings/9472"
 }
 JSON
 ```
 
 - **`person_id`** is required. Every never creates a person from a logged meeting, so find or [create the person](/integrations/mcp-tool-reference) first.
-- **`external_id`** is the meeting's ID in your notes app. Logging the same meeting again changes nothing.
-- **`content`** is the note itself, and **`summary`** is a short line for the timeline.
+- **`external_id`** is the meeting's ID in your notes app. Logging the same meeting again returns the saved meeting and changes nothing, even if the notes changed. A logged meeting can't be edited or removed, so check the notes before you push.
+- **`content`** is the note itself, and **`summary`** is a short line for the timeline. **`participants`** lists the names of the people in the meeting, and **`source_url`** links back to the original.
 - Add **`deal_id`** to attach the meeting to one specific deal, or **`company_id`** to also show it on a company.
+- Each call has a size limit. If a call is refused with "Split it into smaller interactions", push your notes or a summary instead of the full transcript.
 
-To push many meetings, loop over an export from your notes app and log one meeting per call.
+To push many meetings, loop over an export from your notes app and log one meeting per call. `log_interaction` works in the CLI and a direct MCP connection, not in the ChatGPT app or Claude.ai connectors. For all fields and rules, see [Push your own activity](/cli/every-cli#push-your-own-activity-onto-a-person).
 
 ### Log a meeting on a deal
 

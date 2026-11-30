@@ -188,6 +188,32 @@ list, send `"channel": "other"` with a `"channel_label"` such as `"Discord"`; th
 row with it. Add `"deal_id"` to attach the interaction to one specific deal. Loop over a JSONL export
 to push a batch; one call per message is fine within the key's rate limit.
 
+**Fields:**
+
+| Field | Required | What it holds |
+|-|-|-|
+| `person_id` | Yes | The Person it happened with. Find it with `list_people` first. |
+| `channel` | Yes | One of the channels above. |
+| `direction` | Yes | `inbound` (they wrote or called you), `outbound` (you to them) or `mixed` (a conversation or meeting). |
+| `occurred_at` | Yes | ISO-8601 time, for example `2026-10-20T14:03:00Z`. |
+| `content` | Yes | The message, transcript or notes. |
+| `external_id` | Yes | The item's ID in its source, up to 256 characters. |
+| `summary` | No | One line for the timeline. Without it, Every writes one from the content. |
+| `channel_identity` | No | Where it came from: `{"kind": ..., "value": ...}`, with `kind` one of `email`, `phone`, `linkedin`, `instagram`, `twitter` or `handle`. |
+| `channel_label` | No | The source's name, only with `"channel": "other"`. |
+| `participants` | No | A list of the names of the people in it. |
+| `source_url` | No | A link back to the original. |
+| `deal_id` | No | Attach it to one specific deal. The deal must be one you can see. |
+| `company_id` | No | Also show it on a Company. |
+
+**Rules to know:**
+
+- **The Person must exist.** `log_interaction` never creates a Person, and it refuses an archived Person. Restore the Person first.
+- **A logged item can't be edited or removed.** Sending the same `channel` and `external_id` again returns the saved item, marked `deduped: true`, and changes nothing, even with new text or another Person. No tool deletes one logged item, so check the Person before you push.
+- **Everyone in your workspace can read it.** A logged item becomes part of the Person's shared history.
+- **Each call has a size limit.** A call that is too large is refused with "Split it into smaller interactions". For a long transcript, push the notes or a summary, or split it into parts with their own `external_id`.
+- **Where it works.** `log_interaction` is in the CLI and a direct MCP connection, not in the ChatGPT app or Claude.ai connectors. An [API key](/integrations/api-keys) needs the People **Write** permission.
+
 `view_person` returns the Person's email and phone methods and their social links. `update_person`
 accepts a `links` list (`{"action": "upsert", "link_type": "twitter", "url": "https://x.com/handle"}`
 or `{"action": "remove", "id": "<link id>"}`) next to `methods`.

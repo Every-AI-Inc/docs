@@ -40,9 +40,9 @@ The tools this routine uses are available today through:
 - **A direct MCP connection** to `https://admin-mcp.every.ai/`, signed in as you: Claude Code, Codex, Cursor, Claude Desktop with `mcp-remote`, or another MCP client. See [Connect developer tools](/integrations/connect-ai-tools#connect-developer-tools).
 - **An [API key](/integrations/api-keys)**, for part of the routine only (see below).
 
-<Warning>
-  The ChatGPT app and Claude.ai connectors don't have these tools yet. A ChatGPT scheduled task or a Claude.ai connector can read your deals, but it can't edit a deal's draft, ask to send it, or use the attention filters. Run the routine through the CLI or a direct MCP connection for now.
-</Warning>
+<Note>
+  The ChatGPT app and Claude.ai connectors also have the routine's tools, including the attention filters, `update_deal`, `deal_outreach` and step outcomes on `log_deal_activity`.
+</Note>
 
 ### What an API key can do in this routine
 
@@ -157,7 +157,7 @@ When a deal's draft is a LinkedIn or Instagram message, the agent asks to send i
 - **No standing approvals.** Each send needs its own approval. You can't tell Every to allow a kind of message automatically.
 - **Approvals expire.** A request you don't answer within 24 hours expires. The agent can ask again on a later run.
 - **API keys** can't read or send deal drafts or archive deals yet, and never reach Gmail, your calendar, or the Daily Brief.
-- **ChatGPT app and Claude.ai connectors** don't have the routine's tools yet.
+- **ChatGPT app and Claude.ai connectors** don't have `log_interaction` or the record deletion tools (`delete_person`, `delete_deal`, `archive_deal`). Use the CLI or a direct MCP connection for those.
 
 ## Frequently asked questions
 

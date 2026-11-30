@@ -9,7 +9,7 @@ icon: "list-check"
 This page lists every tool that the Every admin MCP server (`https://admin-mcp.every.ai`) gives to an MCP client that is not ChatGPT or Claude. ChatGPT and Claude get a reviewed subset of the same tools. The list is generated from the live server, so the names, inputs and classifications match what a client receives.
 
 <Note>
-  The ChatGPT app and Claude.ai connectors do not have `update_deal`, `deal_outreach`, or the new deal automation inputs yet: `attention`, `inactive_days`, `owner`, `updated_since` and `sort` on `list_deals`, `include` on `view_deal`, `after` and `after_id` on `view_entity_timeline`, `reason` on `move_deal_stage`, `plan_action_outcome` and `kind` on `log_deal_activity`, `name`, `value_estimate`, `owner` and `goal` on `create_deal`, and `topic` on `get_started`. Use the [Every CLI](/cli/every-cli) or a direct MCP connection for these. See [Automate your CRM with an agent](/integrations/automate-with-an-agent).
+  The ChatGPT app and Claude.ai connectors do not have these tools yet: `log_interaction`, `match_people`, `set_deal_auto_mode`, `set_deal_value_estimate`, `create_delivery_deal`, `set_deal_name`, `link_deal_item`, `unlink_deal_item`, `get_deal_burn`, `archive_deal`, `delete_deal`, `delete_person` and `redact_person_history`. Use the [Every CLI](/cli/every-cli) or a direct MCP connection for these. `update_deal`, `deal_outreach` and the deal automation inputs work in both connectors. See [Automate your CRM with an agent](/integrations/automate-with-an-agent).
 </Note>
 
 - **Transport:** Streamable HTTP at the root URL.
