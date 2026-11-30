@@ -1,0 +1,96 @@
+---
+title: "Meeting notes"
+description: "Bring your meeting notes into Every so they show up on your people, companies and deals, and help plan your next steps"
+icon: "note-sticky"
+---
+
+## Overview
+
+Every can use your meeting notes as context for your relationships. A note that belongs to a meeting shows up on that meeting, on the people and companies who were in it, and on their deals. On deals you own, Every reads your latest notes to plan the next step and draft your follow-ups, so you don't retype what was agreed.
+
+There are two ways to bring notes in:
+
+| Source | How it works | Who can read the notes |
+|-|-|-|
+| [Gemini meeting notes](#gemini-meeting-notes) | Every finds your Google Meet recaps automatically | Only you |
+| [Notes from any other app](#notes-from-any-other-app) | You or your agent push each meeting to Every with the Every CLI or MCP | Everyone in your workspace |
+
+## Gemini meeting notes
+
+If you use Gemini to take notes in Google Meet, Every can find each recap and put it on the meeting it belongs to.
+
+### Turn it on
+
+1. Connect your Google account in [**Connections**](https://app.every.ai/agent/connections), if you haven't already.
+2. Find **Google Meet**. Under it, each connected Google account has its own row.
+3. Click **Connect** on the account that receives your Gemini recaps.
+4. If Google asks, allow Every to read Google Docs.
+
+Each workspace has its own switch. Turning notes on in one workspace doesn't turn them on in another.
+
+<Note>
+  Google's read-only Docs permission covers every Google Doc your account can open. Every uses it only for meeting notes it has found through your Gmail and Calendar. It doesn't search your Drive, read other documents, or change any file.
+</Note>
+
+### Where your notes show up
+
+Every looks for your recaps through your connected Gmail and Calendar, starting with the last 30 days.
+
+- **On the meeting:** open a person, company or deal and expand the meeting to read its notes, or open the original in Google Docs.
+- **In chat:** ask "What did we decide with Sam on Tuesday?" Every reads that meeting's notes and links to the original.
+
+### How notes move your deals
+
+On deals you own:
+
+- The deal plan picks up the decisions, dates and next steps from your latest notes.
+- When a new recap lands on one of your deals, Every updates that deal's plan.
+- Follow-up emails are drafted from your notes, using only meetings that the recipient was in.
+
+Your teammates see the plans and drafts on your deals, but never the notes themselves. Every never uses a teammate's notes on your deals, or your notes on theirs.
+
+### Turn it off
+
+In **Connections → Google Meet**, click **Turn off** on the account. Every stops reading notes for that account in this workspace and removes the note references it stored. This doesn't disconnect Gmail or Calendar, revoke your Google permission, or delete anything in Google Docs.
+
+## Notes from any other app
+
+If you take notes in another app, you can push each meeting into Every yourself. You can also have an agent do it on a schedule. Each meeting lands on the person's timeline and on their open deals, and those deals update their plans from it.
+
+<Warning>
+  A meeting you push becomes part of the shared history of that person, so everyone in your workspace can read it. Push only notes you're happy for your team to see. Gemini meeting notes stay private to you.
+</Warning>
+
+### Log a meeting
+
+Use the [Every CLI](/cli/every-cli) or a [direct MCP connection](/integrations/connect-ai-tools) with the `log_interaction` tool and `"channel": "meeting"`.
+
+```bash Log one meeting
+# 1. Find the person by email
+every tool call list_people --arg 'query="sam@acme.com"' --json
+
+# 2. Log the meeting. external_id makes a re-run safe: a repeat returns deduped: true.
+every tool call log_interaction --args - --yes --json <<'JSON'
+{
+  "person_id": "<person uuid>",
+  "channel": "meeting",
+  "direction": "mixed",
+  "occurred_at": "2026-11-24T16:30:00Z",
+  "external_id": "mynotesapp:meeting-9472",
+  "summary": "Pilot scope agreed; proposal due Friday",
+  "content": "Decisions: start a 6-week pilot in January. Sam needs the revised proposal by Friday.",
+  "participants": ["sam@acme.com", "lisa@acme.com"]
+}
+JSON
+```
+
+- **`person_id`** is required. Every never creates a person from a logged meeting, so find or [create the person](/integrations/mcp-tool-reference) first.
+- **`external_id`** is the meeting's ID in your notes app. Logging the same meeting again changes nothing.
+- **`content`** is the note itself, and **`summary`** is a short line for the timeline.
+- Add **`deal_id`** to attach the meeting to one specific deal, or **`company_id`** to also show it on a company.
+
+To push many meetings, loop over an export from your notes app and log one meeting per call.
+
+### Log a meeting on a deal
+
+To record a meeting straight on a deal, use `log_deal_activity` with the deal ID and a short note about who met, when, and what was agreed. The deal updates its plan from it. See the [MCP tool reference](/integrations/mcp-tool-reference) for both tools.
