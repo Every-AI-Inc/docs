@@ -47,10 +47,10 @@ Internally each one is a scope named `<area>:<action>` — `people:read`, `deals
 #### What the Deals permissions cover
 
 - **`deals:read`** reads deals, prospects, prospecting targets, pipeline settings and your Priorities (the ranked list of what needs attention).
-- **`deals:write`** creates and updates deals (`update_deal`), moves stages, logs activity and closes plan steps. It also **approves, merges and rejects prospects, and creates prospecting targets**.
+- **`deals:write`** creates and updates deals (`update_deal`), moves stages, logs activity and closes plan steps. It also **approves, merges and rejects prospects, and requests your approval to create prospecting targets**.
 
 <Warning>
-  A key with `deals:write` approves, merges and rejects prospects with **no approval step**: ticking the permission is the approval. Rejecting a prospect hides that person from prospecting across your whole workspace, and a new prospecting target can start paid prospecting work. Give a key this permission only if you trust the job that uses it.
+  A key with `deals:write` approves, merges and rejects prospects with **no approval step**: ticking the permission is the approval. Rejecting a prospect hides that person from prospecting across your whole workspace. A new target can start paid prospecting work, so the key's creator must approve it in Every. Give a key this permission only if you trust the job that uses it.
 </Warning>
 
 For an agent that runs your deals on a schedule, see [Automate your CRM with an agent](/integrations/automate-with-an-agent).

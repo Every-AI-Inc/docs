@@ -154,7 +154,7 @@ For an exact email edit, `cc: []` clears all copies. An address array replaces t
 | Tool | Class | What it does | Inputs | Every approval |
 |-|-|-|-|-|
 | `list_workspace_targets` | Read | Read active caller-visible prospecting targets without scanning or creating suggestions. | None | None |
-| `create_prospecting_target` | Write | Create a target from an explicit confirmed brief. | `targeting`*, `operation_id`*, `service_ids`, `possible_match` | Confirmation phrase |
+| `create_prospecting_target` | Sensitive write | Create a prospecting target after approval. It can start work that uses workspace AI credits. | `targeting`*, `operation_id`*, `service_ids`, `possible_match` | Approve in the Every app |
 | `list_workspace_prospects` | Read | Read a bounded pending-only prospect review page for the current member. | `target_id`, `search`, `cursor`, `limit` | None |
 | `list_prospects` | Read | List prospects with a typed party, stage, score, and review state. | `status`, `limit`, `cursor` | None |
 | `view_prospect` | Read | View one prospect, a Person from the user's network that prospecting surfaced, with its fit and relationship scores, plus why it scored that way. | `prospect_id`* | None |
@@ -239,7 +239,7 @@ For an exact email edit, `cc: []` clears all copies. An address array replaces t
 | `send_email` | Sensitive write | Send an email immediately from the caller's Gmail mailbox to an external recipient. | `to`*, `subject`*, `body`*, `thread_id` | Approve in the Every app |
 | `list_calendar_events` | Read | List events visible through the caller's Google account, including owned and shared writer calendars. | `start`*, `end`*, `max_results` | None |
 | `check_calendar_availability` | Read | Return busy blocks from the caller's primary Google Calendar. | `start`*, `end`* | None |
-| `create_calendar_event` | Sensitive write | Create an event in the caller's Google Calendar. Sensitive: can send invitations to attendees. | `summary`*, `start`*, `end`*, `attendees`, `description`, `include_meet`, `calendar_id` | Confirmation phrase |
+| `create_calendar_event` | Sensitive write | Create a Google Calendar event and invite any guests after approval. | `summary`*, `start`*, `end`*, `attendees`, `description`, `include_meet`, `calendar_id` | Approve in the Every app |
 | `reschedule_calendar_event` | Sensitive write | Reschedule one Google Calendar event and optionally notify attendees. Sensitive: can send updated invitations to attendees. | `event_id`*, `start`*, `end`*, `calendar_id`, `send_updates` | Confirmation phrase |
 | `cancel_calendar_event` | Sensitive write | Cancel one Calendar event after independent human approval. | `event_id`*, `calendar_id`, `send_updates`, `google_account_id`, `operation_id` | Approve in the Every app |
 | `cancel_calendar_events` | Sensitive write | Cancel 1 to 25 exact Calendar events after independent human approval. | `operation_id`*, `records`* | Approve in the Every app |

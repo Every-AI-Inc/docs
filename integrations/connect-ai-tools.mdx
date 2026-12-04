@@ -144,8 +144,10 @@ Try “Draft a LinkedIn message for the Maple Studio deal” or “Revise the pi
 Every's MCP server classifies actions before dispatch:
 
 - **Reads** run without a write confirmation.
-- **Ordinary writes** require an exact action-specific confirmation phrase.
-- **Higher-risk actions**, including external sends and destructive changes, create an approval request for the signed-in user that stays open for 24 hours. The approved request is bound to that organization, requester, connection, tool, and exact normalized arguments, and can be consumed once.
+- For **ordinary writes**, Every returns an action-specific phrase. The assistant can repeat it on its own.
+- **Create a calendar event** requires your approval in Every, even for an event without guests. Review the time and guests. Google sends invitations only after you approve.
+- **Create a prospecting target** requires your approval in Every before it creates the target or starts work that can use workspace AI credits. Review the target brief in Every.
+- **Higher-risk actions**, such as email sends, invoice sends, and record deletion, create an approval request for the signed-in user that stays open for 24 hours. The approved request is bound to that organization, requester, connection, tool, and exact normalized arguments, and can be consumed once.
 
 Client behavior varies, so do not rely on an AI assistant's wording alone. Read the target identifiers, recipient, amount, and other arguments shown in the confirmation or Every approval card.
 
